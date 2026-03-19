@@ -3,11 +3,11 @@ import { useLang } from '../context/LanguageContext';
 import s from './AboutPage.module.css';
 
 const features = [
-  { icon: Sparkles, title: 'AI Detection', titleMr: 'AI शोध', desc: '95%+ accuracy using deep learning CNN model trained on 87,000+ images', descMr: 'डीप लर्निंग CNN मॉडेल वापरून ९५%+ अचूकता, ८७,०००+ प्रतिमांवर प्रशिक्षित', iconBg: '#f3e8ff', iconColor: '#9333ea', border: '#e9d5ff' },
+  { icon: Sparkles, title: 'AI Pest & Disease Detection', titleMr: 'AI कीड व रोग शोध', desc: '95%+ accuracy using deep learning CNN model trained on 87,000+ images for pest & disease identification', descMr: 'कीड व रोग ओळखण्यासाठी ८७,०००+ प्रतिमांवर प्रशिक्षित डीप लर्निंग CNN मॉडेल', iconBg: '#f3e8ff', iconColor: '#9333ea', border: '#e9d5ff' },
   { icon: Wifi, title: 'Works Offline', titleMr: 'ऑफलाइन कार्य', desc: 'AI model runs directly on your phone — no internet connection needed in the field', descMr: 'AI मॉडेल थेट तुमच्या फोनवर चालते — शेतात इंटरनेट कनेक्शन आवश्यक नाही', iconBg: '#dbeafe', iconColor: '#2563eb', border: '#bfdbfe' },
   { icon: Globe, title: 'Marathi Support', titleMr: 'मराठी सपोर्ट', desc: 'Complete app interface in Marathi for Maharashtra farmers', descMr: 'महाराष्ट्राच्या शेतकऱ्यांसाठी संपूर्ण मराठी इंटरफेस', iconBg: '#ffedd5', iconColor: '#ea580c', border: '#fed7aa' },
   { icon: Leaf, title: 'Organic Options', titleMr: 'सेंद्रिय पर्याय', desc: 'Always suggests organic treatment alongside chemical options', descMr: 'रासायनिक पर्यायांसोबत नेहमी सेंद्रिय उपचार सुचवते', iconBg: '#dcfce7', iconColor: '#16a34a', border: '#bbf7d0' },
-  { icon: Shield, title: '10+ Diseases', titleMr: '१०+ रोग', desc: "Covers major diseases affecting Maharashtra's key crops", descMr: 'महाराष्ट्रातील प्रमुख पिकांवर परिणाम करणाऱ्या रोगांचा समावेश', iconBg: '#fee2e2', iconColor: '#dc2626', border: '#fecaca' },
+  { icon: Shield, title: '27+ Diseases & 16+ Pests', titleMr: '२७+ रोग व १६+ कीड', desc: "Covers major pests and diseases affecting Maharashtra's key crops with forecasting", descMr: 'महाराष्ट्रातील प्रमुख पिकांवरील कीड व रोगांचा समावेश आणि अंदाज', iconBg: '#fee2e2', iconColor: '#dc2626', border: '#fecaca' },
   { icon: Heart, title: 'Free Forever', titleMr: 'कायम मोफत', desc: 'Completely free for all farmers — no ads, no subscription', descMr: 'सर्व शेतकऱ्यांसाठी पूर्णपणे मोफत — जाहिराती नाही, सबस्क्रिप्शन नाही', iconBg: '#fce7f3', iconColor: '#db2777', border: '#fbcfe8' },
 ];
 
