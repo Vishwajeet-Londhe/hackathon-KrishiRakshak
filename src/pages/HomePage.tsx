@@ -1,23 +1,74 @@
 import { useNavigate } from 'react-router-dom';
-import { Camera, Leaf, Wifi, Globe, Sparkles, ArrowRight, Shield, ChevronRight, MapPin, Phone, Landmark } from 'lucide-react';
+import { Camera, Leaf, Wifi, Globe, Sparkles, ArrowRight, Shield, ChevronRight, MapPin, Phone, Landmark, ScanSearch, CloudSun, Bug, BookOpen } from 'lucide-react';
 import { useLang } from '../context/LanguageContext';
 import { openNearbyShop, callHelpline } from '../utils/share';
 import WeatherAlert from '../components/WeatherAlert';
 import s from './HomePage.module.css';
 
 const crops = [
-  { emoji: '🍅', key: 'tomato' as const, diseases: '7 diseases' },
-  { emoji: '🥔', key: 'potato' as const, diseases: '4 diseases' },
-  { emoji: '🍇', key: 'grape' as const, diseases: '4 diseases' },
-  { emoji: '🌿', key: 'cotton' as const, diseases: '5 diseases' },
-  { emoji: '🫘', key: 'soybean' as const, diseases: '3 diseases' },
-  { emoji: '🌾', key: 'sugarcane' as const, diseases: '4 diseases' },
+  { emoji: '🍅', key: 'tomato' as const, diseases: '7 diseases, 3 pests' },
+  { emoji: '🥔', key: 'potato' as const, diseases: '4 diseases, 2 pests' },
+  { emoji: '🍇', key: 'grape' as const, diseases: '4 diseases, 2 pests' },
+  { emoji: '🌿', key: 'cotton' as const, diseases: '5 diseases, 3 pests' },
+  { emoji: '🫘', key: 'soybean' as const, diseases: '3 diseases, 3 pests' },
+  { emoji: '🌾', key: 'sugarcane' as const, diseases: '4 diseases, 3 pests' },
 ];
 
 const steps = [
   { icon: Camera, bgColor: '#dbeafe', iconBg: 'linear-gradient(135deg, #3b82f6, #2563eb)', key: 'step1' as const, desc: 'Use your camera or upload a photo of the affected leaf' },
-  { icon: Sparkles, bgColor: '#f3e8ff', iconBg: 'linear-gradient(135deg, #a855f7, #9333ea)', key: 'step2' as const, desc: 'Our CNN model analyzes and identifies the disease instantly' },
-  { icon: Shield, bgColor: '#dcfce7', iconBg: 'linear-gradient(135deg, #22c55e, #16a34a)', key: 'step3' as const, desc: 'Get chemical & organic treatment with dosage in your language' },
+  { icon: Sparkles, bgColor: '#f3e8ff', iconBg: 'linear-gradient(135deg, #a855f7, #9333ea)', key: 'step2' as const, desc: 'Our CNN model + Gemini AI identifies pest or disease instantly' },
+  { icon: Shield, bgColor: '#dcfce7', iconBg: 'linear-gradient(135deg, #22c55e, #16a34a)', key: 'step3' as const, desc: 'Get chemical & biological treatment with dosage in your language' },
+];
+
+const protectionPillars = [
+  {
+    icon: ScanSearch,
+    title: 'AI Detection',
+    titleMr: 'AI शोध',
+    desc: 'Scan leaves to instantly identify 27+ diseases and 16+ pests using CNN deep learning model + Gemini Vision AI',
+    descMr: 'CNN डीप लर्निंग मॉडेल + Gemini Vision AI वापरून २७+ रोग आणि १६+ कीड तात्काळ ओळखा',
+    color: '#9333ea',
+    bg: 'linear-gradient(135deg, #faf5ff, #f3e8ff)',
+    border: '#e9d5ff',
+    tag: 'Identification',
+    tagMr: 'ओळख',
+  },
+  {
+    icon: CloudSun,
+    title: 'Weather Forecasting',
+    titleMr: 'हवामान अंदाज',
+    desc: 'Real-time weather-based pest & disease risk forecasting. Get alerts before outbreaks happen based on temperature & humidity',
+    descMr: 'हवामान-आधारित कीड व रोग धोक्याचा अंदाज. तापमान व आर्द्रतेवर आधारित प्रादुर्भावापूर्वी सूचना मिळवा',
+    color: '#2563eb',
+    bg: 'linear-gradient(135deg, #eff6ff, #dbeafe)',
+    border: '#bfdbfe',
+    tag: 'Forecasting',
+    tagMr: 'अंदाज',
+  },
+  {
+    icon: Bug,
+    title: 'IPM Management',
+    titleMr: 'IPM व्यवस्थापन',
+    desc: 'Integrated Pest Management with chemical, biological & organic control options. Dosage, prevention tips & treatment schedules',
+    descMr: 'रासायनिक, जैविक व सेंद्रिय नियंत्रणासह एकात्मिक कीड व्यवस्थापन. डोस, प्रतिबंध टिप्स व उपचार वेळापत्रक',
+    color: '#ea580c',
+    bg: 'linear-gradient(135deg, #fff7ed, #ffedd5)',
+    border: '#fed7aa',
+    tag: 'Treatment',
+    tagMr: 'उपचार',
+  },
+  {
+    icon: BookOpen,
+    title: 'Knowledge Base',
+    titleMr: 'माहिती संग्रह',
+    desc: 'Complete encyclopedia of pests & diseases for 6 Maharashtra crops in Marathi & English with government scheme info',
+    descMr: '६ महाराष्ट्र पिकांसाठी कीड व रोगांचा संपूर्ण ज्ञानकोश मराठी व इंग्रजीत, सरकारी योजना माहितीसह',
+    color: '#16a34a',
+    bg: 'linear-gradient(135deg, #f0fdf4, #dcfce7)',
+    border: '#bbf7d0',
+    tag: 'Education',
+    tagMr: 'शिक्षण',
+  },
 ];
 
 const features = [
@@ -48,7 +99,7 @@ export default function HomePage() {
             <div className={s.heroBadge}>🏆 Pune Agri Hackathon 2026</div>
             <h2 className={s.heroTitle}>{t('subtitle')}</h2>
             <p className={s.heroDesc}>
-              Scan crop leaves with your camera, get instant AI-powered disease detection and treatment recommendations in Marathi & English.
+              Scan crop leaves with your camera, get instant AI-powered pest & disease detection, forecasting and treatment recommendations in Marathi & English.
             </p>
             <div className={s.heroBtns}>
               <button className={s.scanBtn} onClick={() => navigate('/scan')}>
@@ -64,7 +115,7 @@ export default function HomePage() {
             {[
               { num: '95%+', label: 'Detection Accuracy' },
               { num: '<3s', label: 'Scan Time' },
-              { num: '27+', label: 'Diseases Covered' },
+              { num: '27+', label: 'Pests & Diseases' },
               { num: '6', label: 'Maharashtra Crops' },
             ].map((stat, i) => (
               <div key={i} className={s.statCard}>
@@ -97,6 +148,46 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Plant Protection Pipeline */}
+        <div className={s.protectionSection}>
+          <div className={s.protectionHeader}>
+            <span className={s.protectionBadge}>{isMr ? 'पीक संरक्षण' : 'Plant Protection'}</span>
+            <h3 className={s.sectionTitle} style={{ marginBottom: '0.25rem' }}>
+              {isMr ? '🛡️ आमची प्रणाली तुमच्या पिकांचे कसे रक्षण करते?' : '🛡️ How Our System Protects Your Crops?'}
+            </h3>
+            <p className={s.protectionSubtitle}>
+              {isMr
+                ? 'कीड व रोग ओळख → हवामान अंदाज → एकात्मिक व्यवस्थापन → ज्ञानकोश'
+                : 'Pest & Disease Detection → Weather Forecasting → Integrated Management → Knowledge Base'}
+            </p>
+          </div>
+          <div className={s.protectionGrid}>
+            {protectionPillars.map((p, i) => (
+              <div
+                key={i}
+                className={s.protectionCard}
+                style={{ background: p.bg, borderColor: p.border, animationDelay: `${i * 0.1}s` }}
+              >
+                <div className={s.protectionCardTop}>
+                  <div className={s.protectionIconWrap} style={{ background: p.border }}>
+                    <p.icon size={22} style={{ color: p.color }} />
+                  </div>
+                  <span className={s.protectionTag} style={{ color: p.color, background: `${p.color}15` }}>
+                    {isMr ? p.tagMr : p.tag}
+                  </span>
+                </div>
+                <h4 className={s.protectionCardTitle} style={{ color: p.color }}>
+                  {isMr ? p.titleMr : p.title}
+                </h4>
+                <p className={s.protectionCardDesc}>
+                  {isMr ? p.descMr : p.desc}
+                </p>
+                {i < protectionPillars.length - 1 && <div className={s.protectionArrow}>→</div>}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -163,7 +254,7 @@ export default function HomePage() {
             <div className={s.ctaShimmer} />
             <div className={s.ctaInner}>
               <h3 className={s.ctaTitle}>Ready to protect your crops?</h3>
-              <p className={s.ctaDesc}>Scan your first leaf and get instant AI-powered diagnosis</p>
+              <p className={s.ctaDesc}>Scan your first leaf and get instant AI-powered pest & disease diagnosis</p>
               <button className={s.ctaBtn} onClick={() => navigate('/scan')}>
                 <Camera size={24} /> Start Scanning Now <ArrowRight size={20} />
               </button>

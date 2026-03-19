@@ -274,6 +274,122 @@
 }
 @media (min-width: 1024px) { .stepDesc { display: block; } }
 
+/* Plant Protection Pipeline */
+.protectionSection {
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 1024px) { .protectionSection { margin-bottom: 3.5rem; } }
+
+.protectionHeader {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+@media (min-width: 1024px) { .protectionHeader { margin-bottom: 2rem; } }
+
+.protectionBadge {
+  display: inline-block;
+  background: linear-gradient(135deg, #166534, #16a34a);
+  color: white;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.25rem 0.875rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+@media (min-width: 1024px) { .protectionBadge { font-size: 0.75rem; padding: 0.375rem 1rem; } }
+
+.protectionSubtitle {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+@media (min-width: 1024px) { .protectionSubtitle { font-size: 0.875rem; } }
+
+.protectionGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .protectionGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .protectionGrid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+}
+
+.protectionCard {
+  border-radius: 1rem;
+  padding: 1.25rem;
+  border: 1.5px solid;
+  position: relative;
+  transition: all 0.2s;
+  animation: slideUp 0.5s ease-out forwards;
+}
+.protectionCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+@media (min-width: 1024px) { .protectionCard { border-radius: 1.25rem; padding: 1.5rem; } }
+
+.protectionCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.protectionIconWrap {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.protectionTag {
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@media (min-width: 1024px) { .protectionTag { font-size: 0.6875rem; } }
+
+.protectionCardTitle {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  margin-bottom: 0.375rem;
+}
+@media (min-width: 1024px) { .protectionCardTitle { font-size: 1.0625rem; } }
+
+.protectionCardDesc {
+  font-size: 0.75rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+@media (min-width: 1024px) { .protectionCardDesc { font-size: 0.8125rem; } }
+
+.protectionArrow {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .protectionArrow {
+    display: flex;
+    position: absolute;
+    right: -0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #d1d5db;
+    z-index: 10;
+  }
+}
+
 /* Quick Actions + Weather */
 .quickSection {
   margin-bottom: 2.5rem;
