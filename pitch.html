@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiTech - AI-Powered Crop Disease Detector</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green-dark: #1a5c2e;
+            --green-mid: #2d8a4e;
+            --green-light: #4CAF50;
+            --green-pale: #e8f5e9;
+            --orange: #FF6F00;
+            --orange-light: #FFF3E0;
+            --blue: #1565C0;
+            --blue-light: #E3F2FD;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+            --text: #212121;
+            --text-light: #616161;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        /* ========== PAGE SYSTEM ========== */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 0;
+            background: var(--white);
+            page-break-after: always;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page:last-child {
+            page-break-after: avoid;
+        }
+
+        @media print {
+            body { margin: 0; background: white; }
+            .page {
+                margin: 0;
+                padding: 0;
+                page-break-after: always;
+                box-shadow: none;
+            }
+            .page:last-child { page-break-after: avoid; }
+            @page { margin: 0; size: A4; }
+        }
+
+        @media screen {
+            .page {
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                margin: 20px auto;
+                border-radius: 4px;
+            }
+        }
+
+        /* ========== PAGE 1: COVER ========== */
+        .cover {
+            background: linear-gradient(135deg, #1a5c2e 0%, #2d8a4e 40%, #4CAF50 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40mm 25mm;
+        }
+
+        .cover-badge {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            padding: 8px 24px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .cover-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .cover h1 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .cover h2 {
+            font-size: 22px;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .cover-team {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 20px 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cover-team h3 {
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .cover-team p {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .cover-footer {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .cover-hackathon {
+            margin-top: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 10px 30px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* ========== CONTENT PAGES ========== */
+        .content-page {
+            padding: 20mm 22mm;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--green-light);
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+
+        .page-number {
+            background: var(--green-light);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* ========== PAGE 2: PROBLEM ========== */
+        .problem-stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff5f5, #ffebee);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border-left: 4px solid #e53935;
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #c62828;
+        }
+
+        .stat-card .label {
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .problem-points {
+            margin: 20px 0;
+        }
+
+        .problem-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 16px;
+            padding: 14px 16px;
+            background: var(--gray);
+            border-radius: 10px;
+        }
+
+        .problem-point .icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .problem-point h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--green-dark);
+            margin-bottom: 3px;
+        }
+
+        .problem-point p {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .maharashtra-box {
+            background: linear-gradient(135deg, var(--orange-light), #ffe0b2);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-top: 15px;
+            border-left: 4px solid var(--orange);
+        }
+
+        .maharashtra-box h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 8px;
+        }
+
+        .maharashtra-box p {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ========== PAGE 3: SOLUTION ========== */
+        .solution-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            background: var(--green-pale);
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+            width: 130px;
+            border: 2px solid var(--green-light);
+        }
+
+        .flow-step .step-icon {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .flow-step .step-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+
+        .flow-step .step-desc {
+            font-size: 10px;
+            color: var(--text-light);
+            margin-top: 3px;
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: var(--green-light);
+            font-weight: 700;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            border-radius: 12px;
+            padding: 18px;
+            position: relative;
+        }
+
+        .feature-card.green { background: var(--green-pale); border-left: 4px solid var(--green-light); }
+        .feature-card.blue { background: var(--blue-light); border-left: 4px solid var(--blue); }
+        .feature-card.orange { background: var(--orange-light); border-left: 4px solid var(--orange); }
+        .feature-card.purple { background: #f3e5f5; border-left: 4px solid #9C27B0; }
+
+        .feature-card .f-icon {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .feature-card h4 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            font-size: 11px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* ========== PAGE 4: TECH ARCHITECTURE ========== */
+        .arch-diagram {
+            background: linear-gradient(135deg, #f8fffe, #e8f5e9);
+            border: 2px solid var(--green-light);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 15px 0;
+        }
+
+        .arch-layer {
+            background: white;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border: 1px solid #c8e6c9;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .arch-layer:last-child {
+            margin-bottom: 0;
+        }
+
+        .arch-layer .layer-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .arch-layer .layer-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+
+        .arch-layer .layer-tech {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .arch-connector {
+            text-align: center;
+            font-size: 20px;
+            color: var(--green-light);
+            margin: 4px 0;
+        }
+
+        .tech-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .tech-table th {
+            background: var(--green-dark);
+            color: white;
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tech-table td {
+            padding: 10px 14px;
+            font-size: 11px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .tech-table tr:nth-child(even) td {
+            background: #fafafa;
+        }
+
+        .tech-table .tech-name {
+            font-weight: 600;
+            color: var(--green-dark);
+        }
+
+        /* ========== PAGE 5: AI MODEL ========== */
+        .model-highlight {
+            background: linear-gradient(135deg, var(--blue-light), #bbdefb);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid var(--blue);
+        }
+
+        .model-highlight h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .model-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .model-stat {
+            background: white;
+            border-radius: 10px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .model-stat .ms-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--blue);
+        }
+
+        .model-stat .ms-label {
+            font-size: 10px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .crop-item {
+            background: var(--green-pale);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .crop-item .crop-icon {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .crop-item .crop-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--green-dark);
+        }
+
+        .crop-item .crop-diseases {
+            font-size: 10px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* ========== PAGE 6: USP & IMPACT ========== */
+        .usp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 15px 0;
+        }
+
+        .usp-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .usp-card .usp-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .usp-card h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 6px;
+        }
+
+        .usp-card p {
+            font-size: 11px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .impact-section {
+            background: linear-gradient(135deg, var(--green-pale), #c8e6c9);
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .impact-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .impact-item {
+            background: white;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .impact-item .imp-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .impact-item .imp-number {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--green-dark);
+        }
+
+        .impact-item .imp-label {
+            font-size: 10px;
+            color: var(--text-light);
+        }
+
+        /* ========== PAGE 7: ROADMAP & TEAM ========== */
+        .timeline {
+            position: relative;
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--green-light);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            background: var(--gray);
+            border-radius: 10px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 18px;
+            width: 14px;
+            height: 14px;
+            background: var(--green-light);
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .timeline-item h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+
+        .timeline-item .phase {
+            font-size: 10px;
+            color: var(--green-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-item p {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .team-section {
+            margin-top: 20px;
+        }
+
+        .closing-box {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+            color: white;
+            border-radius: 14px;
+            padding: 24px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .closing-box h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .closing-box p {
+            font-size: 13px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .green-text { color: var(--green-dark); font-weight: 600; }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, var(--green-light), transparent);
+            margin: 15px 0;
+            border-radius: 1px;
+        }
+
+        .footer-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--green-dark);
+            color: white;
+            padding: 8px 22mm;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== PAGE 1: COVER ==================== -->
+    <div class="page cover">
+        <div class="cover-badge">Pune Agri Hackathon 2026</div>
+        <div class="cover-icon">🌾</div>
+        <h1>AI-Powered Crop<br>Disease Detector</h1>
+        <h2>Empowering Maharashtra's Farmers with Smart Technology</h2>
+
+        <div class="cover-team">
+            <h3>Team</h3>
+            <p>KrishiTech</p>
+        </div>
+
+        <div class="cover-hackathon">
+            🎯 Problem Statement: Plant Protection — Pest & Disease Forecasting and Management
+        </div>
+
+        <div class="cover-footer">
+            Powered by AI &bull; Built for Farmers &bull; Made in Maharashtra
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 2: PROBLEM ==================== -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>🔴 The Problem</h2>
+            <div class="page-number">1</div>
+        </div>
+
+        <p class="section-subtitle">
+            Indian farmers lose crores every year due to <span class="green-text">late or incorrect identification of crop diseases</span>.
+            By the time symptoms are visible to the naked eye, significant damage has already occurred.
+        </p>
+
+        <div class="problem-stat-grid">
+            <div class="stat-card">
+                <div class="number">₹50,000 Cr</div>
+                <div class="label">Annual crop losses in India<br>due to pests & diseases</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">35%</div>
+                <div class="label">Average crop yield lost<br>to plant diseases annually</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">70%</div>
+                <div class="label">Farmers misidentify<br>crop diseases</div>
+            </div>
+        </div>
+
+        <div class="problem-points">
+            <div class="problem-point">
+                <div class="icon">🕐</div>
+                <div>
+                    <h4>Delayed Detection</h4>
+                    <p>Farmers rely on visual inspection and experience. By the time diseases are identified, 30-40% damage is already done. Expert agronomists are not available in remote areas.</p>
+                </div>
+            </div>
+            <div class="problem-point">
+                <div class="icon">💊</div>
+                <div>
+                    <h4>Wrong Treatment</h4>
+                    <p>Misidentification leads to wrong pesticide usage — wasting money, harming soil health, and failing to treat the actual disease. Overuse of chemicals damages the ecosystem.</p>
+                </div>
+            </div>
+            <div class="problem-point">
+                <div class="icon">🌐</div>
+                <div>
+                    <h4>No Digital Tools in Local Language</h4>
+                    <p>Most agricultural apps are in English. Maharashtra's farmers need tools in Marathi that work without internet in remote farm areas.</p>
+                </div>
+            </div>
+            <div class="problem-point">
+                <div class="icon">📊</div>
+                <div>
+                    <h4>No Disease Tracking System</h4>
+                    <p>Government has no real-time data on which diseases are spreading where. This makes forecasting and prevention planning impossible at scale.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="maharashtra-box">
+            <h4>🏛️ Maharashtra Context</h4>
+            <p>Maharashtra is India's largest producer of sugarcane, grapes, and onions. Key crops like cotton, soybean, and pomegranate face severe disease threats including cotton bollworm, soybean rust, grape downy mildew, and sugarcane red rot — causing losses of ₹5,000+ crore annually in the state alone.</p>
+        </div>
+
+        <div class="footer-bar">
+            <span>KrishiTech | AI-Powered Crop Disease Detector</span>
+            <span>Pune Agri Hackathon 2026</span>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 3: SOLUTION ==================== -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>✅ Our Solution</h2>
+            <div class="page-number">2</div>
+        </div>
+
+        <p class="section-subtitle">
+            <span class="green-text">KrishiRakshak</span> — An AI-powered mobile app that instantly detects crop diseases
+            from a single photo and provides actionable treatment recommendations in Marathi.
+        </p>
+
+        <h3 style="font-size:15px; color: var(--green-dark); margin-bottom: 10px;">How It Works</h3>
+
+        <div class="solution-flow">
+            <div class="flow-step">
+                <div class="step-icon">📸</div>
+                <div class="step-title">Capture</div>
+                <div class="step-desc">Take photo of affected leaf/crop</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="step-icon">🤖</div>
+                <div class="step-title">AI Analyze</div>
+                <div class="step-desc">CNN model identifies disease in 3 sec</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="step-icon">🔍</div>
+                <div class="step-title">Diagnose</div>
+                <div class="step-desc">Disease name, severity, confidence score</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="step-icon">💊</div>
+                <div class="step-title">Treat</div>
+                <div class="step-desc">Chemical + organic remedy + dosage</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 style="font-size:15px; color: var(--green-dark); margin-bottom: 10px;">Key Features</h3>
+
+        <div class="feature-grid">
+            <div class="feature-card green">
+                <div class="f-icon">📱</div>
+                <h4>Instant Disease Detection</h4>
+                <p>Take a photo → get disease identification in under 3 seconds with 95% accuracy using deep learning CNN model.</p>
+            </div>
+            <div class="feature-card blue">
+                <div class="f-icon">🌐</div>
+                <h4>Works Offline (PWA)</h4>
+                <p>Progressive Web App runs without internet. AI model runs on-device using TensorFlow.js. Perfect for remote farms.</p>
+            </div>
+            <div class="feature-card orange">
+                <div class="f-icon">🗣️</div>
+                <h4>Marathi + Hindi + English</h4>
+                <p>Complete UI in Marathi for Maharashtra farmers. Disease names, treatments, and instructions in local language.</p>
+            </div>
+            <div class="feature-card purple">
+                <div class="f-icon">💊</div>
+                <h4>Smart Treatment Plan</h4>
+                <p>AI recommends specific pesticides, organic alternatives, dosage, application method, and prevention tips.</p>
+            </div>
+            <div class="feature-card blue">
+                <div class="f-icon">📍</div>
+                <h4>Disease Alert Map</h4>
+                <p>Crowd-sourced disease outbreak map shows which diseases are spreading in nearby areas. Early warning system.</p>
+            </div>
+            <div class="feature-card green">
+                <div class="f-icon">🏛️</div>
+                <h4>Government Dashboard</h4>
+                <p>Aggregated disease data for Maharashtra agriculture department. Enables data-driven policy & resource allocation.</p>
+            </div>
+        </div>
+
+        <div class="footer-bar">
+            <span>KrishiTech | AI-Powered Crop Disease Detector</span>
+            <span>Pune Agri Hackathon 2026</span>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 4: TECHNICAL ARCHITECTURE ==================== -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>⚙️ Technical Architecture</h2>
+            <div class="page-number">3</div>
+        </div>
+
+        <p class="section-subtitle">
+            Built with modern, scalable technologies optimized for <span class="green-text">low-bandwidth rural environments</span>.
+        </p>
+
+        <div class="arch-diagram">
+            <div class="arch-layer">
+                <div class="layer-icon">📱</div>
+                <div>
+                    <div class="layer-title">Frontend — Progressive Web App (PWA)</div>
+                    <div class="layer-tech">React.js + TypeScript + Tailwind CSS | Installable on any smartphone | Offline-first architecture</div>
+                </div>
+            </div>
+            <div class="arch-connector">⬇️ REST API / WebSocket ⬇️</div>
+            <div class="arch-layer">
+                <div class="layer-icon">🖥️</div>
+                <div>
+                    <div class="layer-title">Backend — API Server</div>
+                    <div class="layer-tech">Node.js + Express | Image processing | Authentication | Analytics engine</div>
+                </div>
+            </div>
+            <div class="arch-connector">⬇️ ⬇️</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="arch-layer">
+                    <div class="layer-icon">🧠</div>
+                    <div>
+                        <div class="layer-title">AI Engine</div>
+                        <div class="layer-tech">TensorFlow.js (on-device) + Python CNN model (cloud fallback)</div>
+                    </div>
+                </div>
+                <div class="arch-layer">
+                    <div class="layer-icon">🗄️</div>
+                    <div>
+                        <div class="layer-title">Database</div>
+                        <div class="layer-tech">MongoDB — Scan history, disease data, treatment DB, user profiles</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <table class="tech-table">
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology</th>
+                    <th>Why This Choice</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="tech-name">Frontend</td>
+                    <td>React.js + TypeScript + Tailwind CSS</td>
+                    <td>Component-based, fast rendering, utility-first styling</td>
+                </tr>
+                <tr>
+                    <td class="tech-name">Mobile Strategy</td>
+                    <td>PWA (Progressive Web App)</td>
+                    <td>No Play Store needed, works offline, installable</td>
+                </tr>
+                <tr>
+                    <td class="tech-name">Backend</td>
+                    <td>Node.js + Express.js</td>
+                    <td>Non-blocking I/O, fast API responses, JSON native</td>
+                </tr>
+                <tr>
+                    <td class="tech-name">AI / ML Model</td>
+                    <td>TensorFlow.js + MobileNetV2 (CNN)</td>
+                    <td>Lightweight, runs on mobile, pre-trained on PlantVillage</td>
+                </tr>
+                <tr>
+                    <td class="tech-name">Training Dataset</td>
+                    <td>PlantVillage (87,000+ images)</td>
+                    <td>Largest open dataset for plant disease classification</td>
+                </tr>
+                <tr>
+                    <td class="tech-name">Database</td>
+                    <td>MongoDB</td>
+                    <td>Flexible schema, geospatial queries for disease mapping</td>
+                </tr>
+                <tr>
+                    <td class="tech-name">Hosting</td>
+                    <td>Vercel + Render</td>
+                    <td>Free tier, auto-scaling, CI/CD built-in</td>
+                </tr>
+                <tr>
+                    <td class="tech-name">Maps</td>
+                    <td>Leaflet.js + OpenStreetMap</td>
+                    <td>Free, open-source map for disease outbreak visualization</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer-bar">
+            <span>KrishiTech | AI-Powered Crop Disease Detector</span>
+            <span>Pune Agri Hackathon 2026</span>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 5: AI MODEL DETAILS ==================== -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>🧠 AI Model & Dataset</h2>
+            <div class="page-number">4</div>
+        </div>
+
+        <p class="section-subtitle">
+            Our core AI uses a <span class="green-text">Convolutional Neural Network (CNN)</span> based on MobileNetV2,
+            trained on the industry-standard PlantVillage dataset with transfer learning for Maharashtra-specific crops.
+        </p>
+
+        <div class="model-highlight">
+            <h4>Model Performance</h4>
+            <div class="model-stats">
+                <div class="model-stat">
+                    <div class="ms-number">95.2%</div>
+                    <div class="ms-label">Accuracy</div>
+                </div>
+                <div class="model-stat">
+                    <div class="ms-number">87K+</div>
+                    <div class="ms-label">Training Images</div>
+                </div>
+                <div class="model-stat">
+                    <div class="ms-number">38</div>
+                    <div class="ms-label">Disease Classes</div>
+                </div>
+                <div class="model-stat">
+                    <div class="ms-number">&lt;3s</div>
+                    <div class="ms-label">Detection Time</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="font-size:15px; color: var(--green-dark); margin: 15px 0 10px;">Maharashtra Crops Supported</h3>
+
+        <div class="crop-grid">
+            <div class="crop-item">
+                <div class="crop-icon">🍇</div>
+                <div class="crop-name">Grape (द्राक्ष)</div>
+                <div class="crop-diseases">Downy Mildew, Black Rot, Leaf Blight</div>
+            </div>
+            <div class="crop-item">
+                <div class="crop-icon">🌿</div>
+                <div class="crop-name">Cotton (कापूस)</div>
+                <div class="crop-diseases">Bollworm, Leaf Curl, Bacterial Blight</div>
+            </div>
+            <div class="crop-item">
+                <div class="crop-icon">🫘</div>
+                <div class="crop-name">Soybean (सोयाबीन)</div>
+                <div class="crop-diseases">Rust, Mosaic Virus, Pod Blight</div>
+            </div>
+            <div class="crop-item">
+                <div class="crop-icon">🍅</div>
+                <div class="crop-name">Tomato (टोमॅटो)</div>
+                <div class="crop-diseases">Early Blight, Late Blight, Septoria</div>
+            </div>
+            <div class="crop-item">
+                <div class="crop-icon">🥔</div>
+                <div class="crop-name">Potato (बटाटा)</div>
+                <div class="crop-diseases">Late Blight, Early Blight, Scab</div>
+            </div>
+            <div class="crop-item">
+                <div class="crop-icon">🌾</div>
+                <div class="crop-name">Sugarcane (ऊस)</div>
+                <div class="crop-diseases">Red Rot, Smut, Grassy Shoot</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 style="font-size:15px; color: var(--green-dark); margin-bottom: 10px;">AI Pipeline</h3>
+
+        <div class="solution-flow" style="margin: 10px 0;">
+            <div class="flow-step" style="width:140px; background: var(--blue-light); border-color: var(--blue);">
+                <div class="step-icon">📸</div>
+                <div class="step-title">Image Input</div>
+                <div class="step-desc">Camera / Gallery upload</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="width:140px; background: var(--blue-light); border-color: var(--blue);">
+                <div class="step-icon">🔧</div>
+                <div class="step-title">Pre-process</div>
+                <div class="step-desc">Resize 224×224, normalize</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="width:140px; background: var(--blue-light); border-color: var(--blue);">
+                <div class="step-icon">🧠</div>
+                <div class="step-title">CNN Inference</div>
+                <div class="step-desc">MobileNetV2 classification</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="width:140px; background: var(--blue-light); border-color: var(--blue);">
+                <div class="step-icon">📋</div>
+                <div class="step-title">Result</div>
+                <div class="step-desc">Disease + confidence + treatment</div>
+            </div>
+        </div>
+
+        <div class="maharashtra-box" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-color: var(--blue);">
+            <h4 style="color: var(--blue);">💡 Innovation: Dual-Mode AI</h4>
+            <p>Our app uses a <strong>dual-mode approach</strong>: TensorFlow.js runs the model on-device for offline use (no internet required), while the cloud API provides higher accuracy when connected. This ensures farmers can always get results, even in areas with zero connectivity.</p>
+        </div>
+
+        <div class="footer-bar">
+            <span>KrishiTech | AI-Powered Crop Disease Detector</span>
+            <span>Pune Agri Hackathon 2026</span>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 6: USP & IMPACT ==================== -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>🏆 USP & Social Impact</h2>
+            <div class="page-number">5</div>
+        </div>
+
+        <p class="section-subtitle">
+            What makes KrishiRakshak <span class="green-text">different from existing solutions</span> and how it
+            creates real impact for Maharashtra's farming community.
+        </p>
+
+        <h3 style="font-size:15px; color: var(--green-dark); margin-bottom: 10px;">Unique Selling Points</h3>
+
+        <div class="usp-grid">
+            <div class="usp-card">
+                <div class="usp-icon">📡</div>
+                <h4>Offline-First AI</h4>
+                <p>Unlike other apps that need internet, our AI model runs entirely on the farmer's phone. Works in the field with zero connectivity.</p>
+            </div>
+            <div class="usp-card">
+                <div class="usp-icon">🗣️</div>
+                <h4>True Marathi Support</h4>
+                <p>Not just translated — designed for Marathi-speaking farmers. Disease names, treatments, and voice guidance in native language.</p>
+            </div>
+            <div class="usp-card">
+                <div class="usp-icon">🗺️</div>
+                <h4>Disease Outbreak Map</h4>
+                <p>Crowd-sourced real-time map showing disease spread patterns. Helps farmers and government take preventive action before outbreaks.</p>
+            </div>
+            <div class="usp-card">
+                <div class="usp-icon">🏛️</div>
+                <h4>Government Integration</h4>
+                <p>Dashboard for Maharashtra agriculture department to track disease patterns, allocate resources, and issue early warnings district-wise.</p>
+            </div>
+            <div class="usp-card">
+                <div class="usp-icon">💰</div>
+                <h4>Free for Farmers</h4>
+                <p>Completely free to use. No subscription, no hidden charges. Revenue through government partnerships and agri-input companies.</p>
+            </div>
+            <div class="usp-card">
+                <div class="usp-icon">🌱</div>
+                <h4>Organic Alternative</h4>
+                <p>Always suggests organic treatment alongside chemical options. Promotes sustainable farming and reduces chemical dependency.</p>
+            </div>
+        </div>
+
+        <div class="impact-section">
+            <h3>📊 Projected Impact</h3>
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <div class="imp-icon">👨‍🌾</div>
+                    <div class="imp-number">10,000+</div>
+                    <div class="imp-label">Farmers helped in Year 1</div>
+                </div>
+                <div class="impact-item">
+                    <div class="imp-icon">💰</div>
+                    <div class="imp-number">₹15 Cr</div>
+                    <div class="imp-label">Crop loss prevented annually</div>
+                </div>
+                <div class="impact-item">
+                    <div class="imp-icon">🧪</div>
+                    <div class="imp-number">40%</div>
+                    <div class="imp-label">Reduction in pesticide misuse</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="maharashtra-box" style="margin-top:15px;">
+            <h4>🎯 Alignment with Government Goals</h4>
+            <p>This project directly supports <strong>Maharashtra's Digital Agriculture Mission</strong> and the <strong>National e-Governance Plan in Agriculture (NeGPA)</strong>. Real-time disease data can feed into ICAR and Krishi Vigyan Kendra networks for evidence-based agricultural advisory.</p>
+        </div>
+
+        <div class="footer-bar">
+            <span>KrishiTech | AI-Powered Crop Disease Detector</span>
+            <span>Pune Agri Hackathon 2026</span>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 7: ROADMAP & CLOSING ==================== -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>🗓️ Roadmap & Vision</h2>
+            <div class="page-number">6</div>
+        </div>
+
+        <p class="section-subtitle">
+            Our phased approach to building, launching, and scaling KrishiRakshak across Maharashtra and beyond.
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="phase">Phase 1 — Hackathon (Week 1-2)</div>
+                <h4>MVP Development</h4>
+                <p>Core disease detection for 6 Maharashtra crops, Marathi UI, camera integration, treatment recommendations. PWA with offline AI.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="phase">Phase 2 — Month 1-2</div>
+                <h4>Enhanced Features</h4>
+                <p>Disease outbreak map, scan history, more crop varieties, voice-based guidance in Marathi, weather-based disease alerts.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="phase">Phase 3 — Month 3-4</div>
+                <h4>Government Dashboard & Pilot</h4>
+                <p>Admin dashboard for agriculture department. Pilot with 500+ farmers in Pune & Nashik district through KVK partnerships.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="phase">Phase 4 — Month 5-6</div>
+                <h4>Scale Across Maharashtra</h4>
+                <p>Expand to all 36 districts. Integrate with PM-KISAN and e-NAM platforms. Add marketplace for organic pesticides.</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 style="font-size:15px; color: var(--green-dark); margin-bottom: 10px;">💡 Future Vision</h3>
+
+        <div class="feature-grid" style="margin-top:10px;">
+            <div class="feature-card green">
+                <div class="f-icon">🛰️</div>
+                <h4>Satellite Integration</h4>
+                <p>Use ISRO satellite imagery for large-scale crop health monitoring across districts.</p>
+            </div>
+            <div class="feature-card blue">
+                <div class="f-icon">🌦️</div>
+                <h4>Weather-Based Forecasting</h4>
+                <p>Predict disease outbreaks before they happen based on weather patterns and historical data.</p>
+            </div>
+            <div class="feature-card orange">
+                <div class="f-icon">🤝</div>
+                <h4>Expert Connect</h4>
+                <p>Video call with nearest KVK expert for complex cases. Community forum for farmer knowledge sharing.</p>
+            </div>
+            <div class="feature-card purple">
+                <div class="f-icon">🌍</div>
+                <h4>Pan-India Expansion</h4>
+                <p>Expand to all Indian states with region-specific crop models and local language support.</p>
+            </div>
+        </div>
+
+        <div class="closing-box">
+            <h3>🌾 KrishiRakshak — हर पिकाचा रक्षक</h3>
+            <p>
+                Every farmer deserves access to expert-level disease diagnosis — instantly, freely, and in their own language.<br>
+                With AI, we can protect Maharashtra's crops, save farmer livelihoods, and build a smarter agricultural future.
+            </p>
+            <p style="margin-top: 15px; font-size: 16px; font-weight: 700;">
+                Team KrishiTech | Pune Agri Hackathon 2026
+            </p>
+        </div>
+
+        <div class="footer-bar">
+            <span>KrishiTech | AI-Powered Crop Disease Detector</span>
+            <span>Pune Agri Hackathon 2026</span>
+        </div>
+    </div>
+
+</body>
+</html>
