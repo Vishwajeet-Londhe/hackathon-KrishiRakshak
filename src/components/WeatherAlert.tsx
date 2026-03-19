@@ -58,7 +58,7 @@ export default function WeatherAlert() {
           <span className={s.headerIcon}>🌤️</span>
           <div>
             <div className={s.headerTitle}>
-              {isMr ? 'रोग धोका अंदाज' : 'Disease Risk Forecast'}
+              {isMr ? 'कीड व रोग धोका अंदाज' : 'Pest & Disease Risk Forecast'}
             </div>
             <div className={s.headerCity}>📍 {weather.city}</div>
           </div>
