@@ -20,7 +20,7 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.logo} onClick={() => navigate('/')}>
-        <div className={styles.logoIcon}>🌾</div>
+        <img src="/logo.svg" alt="Logo" className={styles.logoIcon} />
         <div>
           <h1 className={styles.logoTitle}>{t('appName')}</h1>
           <p className={styles.logoSubtitle}>{t('tagline')}</p>

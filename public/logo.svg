@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Background -->
+  <rect width="200" height="200" rx="30" fill="#2D7A3A"/>
+
+  <!-- Left green leaf -->
+  <path d="M70 160 Q55 120 60 90 Q62 75 58 60 Q65 80 68 95 Q72 115 75 130 Z" fill="#3A9E4F" stroke="none"/>
+
+  <!-- Right green leaf -->
+  <path d="M95 160 Q105 130 115 110 Q125 90 130 75 Q120 95 110 115 Q100 135 95 155 Z" fill="#4AB862" stroke="none"/>
+
+  <!-- Center small leaf -->
+  <path d="M82 160 Q78 140 75 125 Q72 110 68 100 Q75 112 80 128 Z" fill="#3DAA55" stroke="none"/>
+
+  <!-- Wheat stalk 1 (left) -->
+  <path d="M88 155 Q82 125 85 95 Q86 80 88 65" fill="none" stroke="#F5C842" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Wheat grain pairs - left stalk -->
+  <ellipse cx="80" cy="68" rx="5" ry="12" transform="rotate(-25 80 68)" fill="#F5C842"/>
+  <ellipse cx="93" cy="65" rx="5" ry="12" transform="rotate(20 93 65)" fill="#F5C842"/>
+
+  <ellipse cx="78" cy="82" rx="4.5" ry="11" transform="rotate(-30 78 82)" fill="#F5C842"/>
+  <ellipse cx="92" cy="80" rx="4.5" ry="11" transform="rotate(25 92 80)" fill="#F5C842"/>
+
+  <ellipse cx="80" cy="97" rx="4" ry="10" transform="rotate(-25 80 97)" fill="#F5C842"/>
+  <ellipse cx="91" cy="95" rx="4" ry="10" transform="rotate(20 91 95)" fill="#F5C842"/>
+
+  <!-- Wheat stalk 2 (right) -->
+  <path d="M100 150 Q100 120 105 90 Q108 75 112 58" fill="none" stroke="#F5C842" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Wheat grain pairs - right stalk -->
+  <ellipse cx="105" cy="62" rx="5" ry="12" transform="rotate(-20 105 62)" fill="#F5C842"/>
+  <ellipse cx="118" cy="60" rx="5" ry="12" transform="rotate(25 118 60)" fill="#F5C842"/>
+
+  <ellipse cx="103" cy="76" rx="4.5" ry="11" transform="rotate(-25 103 76)" fill="#F5C842"/>
+  <ellipse cx="116" cy="74" rx="4.5" ry="11" transform="rotate(20 116 74)" fill="#F5C842"/>
+
+  <ellipse cx="102" cy="91" rx="4" ry="10" transform="rotate(-20 102 91)" fill="#F5C842"/>
+  <ellipse cx="114" cy="89" rx="4" ry="10" transform="rotate(20 114 89)" fill="#F5C842"/>
+
+  <!-- Wheat stalk 3 (far right) -->
+  <path d="M112 145 Q118 115 125 85 Q130 70 135 52" fill="none" stroke="#F5C842" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Wheat grain pairs - far right stalk -->
+  <ellipse cx="128" cy="55" rx="5" ry="12" transform="rotate(-15 128 55)" fill="#F5C842"/>
+  <ellipse cx="140" cy="53" rx="5" ry="12" transform="rotate(30 140 53)" fill="#F5C842"/>
+
+  <ellipse cx="126" cy="70" rx="4.5" ry="11" transform="rotate(-20 126 70)" fill="#F5C842"/>
+  <ellipse cx="138" cy="68" rx="4.5" ry="11" transform="rotate(25 138 68)" fill="#F5C842"/>
+
+  <ellipse cx="124" cy="85" rx="4" ry="10" transform="rotate(-15 124 85)" fill="#F5C842"/>
+  <ellipse cx="135" cy="83" rx="4" ry="10" transform="rotate(20 135 83)" fill="#F5C842"/>
+</svg>
